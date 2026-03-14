@@ -44,7 +44,7 @@ describe('Cell.vue', () => {
     const number = wrapper.find('.number')
     const style = number.attributes('style')
     // Check for either hex or rgb
-    const isRed = style.includes('#ef4444') || style.includes('rgb(239, 68, 68)')
+    const isRed = style!.includes('#ef4444') || style!.includes('rgb(239, 68, 68)')
     expect(isRed).toBe(true)
   })
 

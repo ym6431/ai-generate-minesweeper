@@ -61,32 +61,40 @@ onMounted(() => {
     </header>
 
     <main class="main-content">
-      <ControlBar />
+      <div class="game-layout">
+        <!-- 游戏主体 -->
+        <div class="game-primary">
+          <ControlBar />
 
-      <div class="board-wrapper">
-        <ClientOnly>
-          <GameBoard />
-          <template #fallback>
-            <div class="loader-container">
-              <div class="loader"></div>
-            </div>
-          </template>
-        </ClientOnly>
-      </div>
+          <div class="board-wrapper">
+            <ClientOnly>
+              <GameBoard />
+              <template #fallback>
+                <div class="loader-container">
+                  <div class="loader"></div>
+                </div>
+              </template>
+            </ClientOnly>
+          </div>
+        </div>
 
-      <div class="settings-wrapper">
-        <ClientOnly>
-          <SettingsPanel />
-        </ClientOnly>
-      </div>
+        <!-- 侧边菜单/设置 -->
+        <aside class="game-aside">
+          <div class="settings-wrapper">
+            <ClientOnly>
+              <SettingsPanel />
+            </ClientOnly>
+          </div>
 
-      <div class="instructions">
-        <p v-if="isTouchDevice">
-          📱 触摸模式：单击标记旗帜，双击翻开格子
-        </p>
-        <p v-else>
-          🖱️ 桌面模式：左键翻开格子，右键标记旗帜
-        </p>
+          <div class="instructions">
+            <p v-if="isTouchDevice">
+              📱 触摸模式：单击标记旗帜，双击翻开格子
+            </p>
+            <p v-else>
+              🖱️ 桌面模式：左键翻开格子，右键标记旗帜
+            </p>
+          </div>
+        </aside>
       </div>
     </main>
 
@@ -124,7 +132,7 @@ onMounted(() => {
 }
 
 .header-content {
-  max-width: 800px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem;
   text-align: center;
@@ -160,29 +168,72 @@ onMounted(() => {
 
 .main-content {
   flex: 1;
-  max-width: 800px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
   width: 100%;
 }
 
+.game-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+
+  // 当屏幕宽度足够或处于横屏模式且高度不至于太小时，切换为并排布局
+  @media (min-width: 1024px), (orientation: landscape) and (min-height: 500px) {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center; // 整体居中显示
+    gap: 4rem; // 增加间距防止拥挤
+  }
+}
+
+.game-primary {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.game-aside {
+  flex: 0 0 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+  
+  @media (max-width: 1023px) and (orientation: portrait) {
+    flex: 1;
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
 .board-wrapper {
   display: flex;
   justify-content: center;
-  margin: 2rem 0;
+  margin: 1.5rem 0;
+  max-width: 100%;
 }
 
 .settings-wrapper {
-  max-width: 400px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .instructions {
   text-align: center;
-  margin-top: 2rem;
   font-size: 0.875rem;
   color: #64748b;
   font-weight: 500;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  p { margin: 0; }
 }
 
 .loader-container {
